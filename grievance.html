@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit Grievance - MLA Office</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+    <div class="bg-white shadow-md rounded-lg p-8 w-full max-w-2xl">
+        <h2 class="text-3xl font-bold text-blue-900 mb-6 text-center">Submit a Grievance</h2>
+        <form id="grievanceform" method="POST" class="space-y-4">
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">Your Name</label>
+                <input type="text" id="name" name="name" required class="mt-1 block w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700">Contact Number</label>
+                <div class="mt-1 flex">
+                    <span class="inline-flex items-center px-4 py-2 border border-r-0 rounded-l-md bg-gray-200 text-gray-700 text-sm">+91</span>
+                    <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" maxlength="10" class="block w-full px-4 py-2 border rounded-r-md focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Enter 10-digit number" />
+                </div>
+                <p class="text-sm text-gray-500 mt-1">Enter your 10-digit Indian mobile number.</p>
+            </div>
+            <div>
+                <label for="type" class="block text-sm font-medium text-gray-700">Type of Issue</label>
+                <select id="type" name="type" required class="mt-1 block w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <option value="">-- Select --</option>
+                    <option value="water">Water Supply</option>
+                    <option value="electricity">Electricity</option>
+                    <option value="road">Road Issues</option>
+                    <option value="sanitation">Sanitation</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div>
+               <label for="image" class="block text-sm font-medium text-gray-700">Upload File (Image or PDF)</label>
+                <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/gif,application/pdf" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                <p class="text-sm text-gray-500 mt-1">Upload a .jpg, .png, .gif, or .pdf file (max 5MB).</p>
+            </div>
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700">Grievance Description</label>
+                <textarea id="description" name="description" rows="4" required class="mt-1 block w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+            </div>
+            <button type="submit" id="submit-btn" class="w-full bg-blue-900 text-white py-2 px-4 rounded-md hover:bg-blue-800 transition flex items-center justify-center">
+                <span id="btn-text">Submit Grievance</span>
+                <i id="loading-icon" class="fas fa-spinner fa-spin hidden ml-2"></i>
+            </button>
+            <p id="error-msg" class="text-red-500 text-sm hidden mt-2">An error occurred. Please try again.</p>
+        </form>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>

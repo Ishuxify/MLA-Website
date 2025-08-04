@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MLA Office - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script src="script.js"></script>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-white shadow-md sticky top-0 z-50" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-blue-900">MLA Office</h1>
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-blue-900 focus:outline-none" aria-label="Toggle menu">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+                <div id="nav-menu" class="hidden md:flex md:space-x-4 md:items-center flex-col md:flex-row absolute md:static top-16 left-0 w-full md:w-auto bg-white md:bg-transparent shadow-md md:shadow-none p-4 md:p-0">
+                    <a href="#home" class="nav-link py-2 md:py-0"><i class="fas fa-home mr-1"></i> Home</a>
+                    <a href="#about" class="nav-link py-2 md:py-0"><i class="fas fa-user mr-1"></i> About</a>
+                    <a href="#services" class="nav-link py-2 md:py-0"><i class="fas fa-cogs mr-1"></i> Services</a>
+                    <a href="#appointment" class="nav-link py-2 md:py-0"><i class="fas fa-calendar-check mr-1"></i> Book Appointment</a>
+                    <a href="#grievance" class="nav-link py-2 md:py-0"><i class="fas fa-exclamation-circle mr-1"></i> Submit Grievance</a>
+                    <a href="admin.html" class="nav-link py-2 md:py-0"><i class="fas fa-lock mr-1"></i> Admin</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section id="home" class="hero-bg text-white py-12 sm:py-20 bg-cover bg-center" aria-label="Welcome section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4">Welcome to Your MLA's Office</h2>
+            <p class="text-base sm:text-lg mb-6 sm:mb-8">Serving our community with dedication. Connect with us to book an appointment or submit a grievance.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#appointment" class="btn-primary" aria-label="Book an appointment"><i class="fas fa-calendar-check mr-2"></i> Book Appointment</a>
+                <a href="#grievance" class="btn-primary" aria-label="Submit a grievance"><i class="fas fa-exclamation-circle mr-2"></i> Submit Grievance</a>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="py-12 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-900 mb-8 sm:mb-12 text-center">About Your MLA</h3>
+            <div class="flex flex-col md:flex-row gap-8 sm:gap-12 items-center">
+                <div class="text-center md:text-left w-full md:w-1/2">
+                    <img src="assets/profileimage.png" alt="MLA Portrait" class="rounded-xl shadow-lg w-32 h-32 sm:w-48 sm:h-48 mx-auto md:mx-0 object-cover border-4 border-blue-900 mb-4">
+                    <h4 class="text-xl sm:text-2xl font-semibold text-blue-800 mb-2">Your MLA's Name</h4>
+                    <span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full mb-4">MLA, Constituency Name</span>
+                    <p class="text-gray-700 mb-4 text-sm sm:text-base">Your MLA's Name is committed to uplifting the community through effective governance, transparency, and active public participation. Their focus includes improving infrastructure, public services, and social development.</p>
+                    <p class="text-gray-700 text-sm sm:text-base">They believe in inclusive growth and are always ready to address public grievances with compassion and urgency.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md w-full md:w-1/2">
+                    <h4 class="text-lg sm:text-xl font-bold text-blue-900 mb-4"><i class="fas fa-building mr-2 text-blue-800"></i> Office Details</h4>
+                    <ul class="space-y-3 text-gray-700 text-sm sm:text-base">
+                        <li><i class="fas fa-map-marker-alt text-blue-800 mr-2"></i> <strong>Address:</strong> Matiala, Uttam Nagar, Delhi, 110059</li>
+                        <li><i class="fas fa-phone-alt text-blue-800 mr-2"></i> <strong>Phone:</strong> +91 98765 XXXX</li>
+                        <li><i class="fas fa-envelope text-blue-800 mr-2"></i> <strong>Email:</strong> mla.office@example.com</li>
+                        <li><i class="fas fa-clock text-blue-800 mr-2"></i> <strong>Office Hours:</strong> Mon–Fri, 10:00 AM – 4:00 PM</li>
+                    </ul>
+                    <div class="mt-6">
+                        <a href="https://www.google.com/maps/dir/28.6182663,77.0485196/Matiyala,+Om+Vihar+Extension,+Uttam+Nagar,+Delhi/@28.6131367,77.0476326,15.51z/data=!4m9!4m8!1m1!4e1!1m5!1m1!1s0x390d052f3026a639:0xe3619a72ec8a8f31!2m2!1d77.0500626!2d28.6166854?entry=ttu&g_ep=EgoyMDI1MDYyMy4yIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="inline-block bg-green-700 text-white px-4 sm:px-6 py-2 rounded-md shadow hover:bg-green-600 transition">
+                            <i class="fas fa-map-marked-alt mr-2"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services" class="py-12 sm:py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-2xl sm:text-3xl font-bold text-blue-900 mb-6 sm:mb-8 text-center">Services Offered</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="card flex items-start space-x-3">
+                    <i class="fas fa-road text-blue-900 text-xl sm:text-2xl mt-1"></i>
+                    <div>
+                        <h4 class="text-lg sm:text-xl font-semibold text-blue-900 mb-2">Community Development</h4>
+                        <p class="text-gray-600 text-sm sm:text-base">Initiatives for better roads, water supply, and electricity access in the constituency.</p>
+                    </div>
+                </div>
+                <div class="card flex items-start space-x-3">
+                    <i class="fas fa-heart text-blue-900 text-xl sm:text-2xl mt-1"></i>
+                    <div>
+                        <h4 class="text-lg sm:text-xl font-semibold text-blue-900 mb-2">Public Welfare</h4>
+                        <p class="text-gray-600 text-sm sm:text-base">Support for education, healthcare, and social welfare programs for all residents.</p>
+                    </div>
+                </div>
+                <div class="card flex items-start space-x-3">
+                    <i class="fas fa-headset text-blue-900 text-xl sm:text-2xl mt-1"></i>
+                    <div>
+                        <h4 class="text-lg sm:text-xl font-semibold text-blue-900 mb-2">Grievance Redressal</h4>
+                        <p class="text-gray-600 text-sm sm:text-base">A dedicated system to address your concerns and complaints efficiently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="appointment" class="py-12 sm:py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-2xl sm:text-3xl font-bold text-blue-900 mb-4">Book an Appointment</h3>
+            <p class="text-gray-600 mb-6 text-sm sm:text-base">Schedule a meeting with the MLA to discuss your concerns or ideas for the community.</p>
+            <a href="appointment.html" class="btn-primary" aria-label="Book an appointment"><i class="fas fa-calendar-check mr-2"></i> Book Now</a>
+        </div>
+    </section>
+    <section id="grievance" class="py-12 sm:py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-2xl sm:text-3xl font-bold text-blue-900 mb-4">Submit a Grievance</h3>
+            <p class="text-gray-600 mb-6 text-sm sm:text-base">Report issues related to water, electricity, roads, or other services, and get a reference ID for tracking.</p>
+            <a href="grievance.html" class="btn-primary" aria-label="Submit a grievance"><i class="fas fa-exclamation-circle mr-2"></i> Submit Now</a>
+        </div>
+    </section>
+    <footer class="bg-blue-900 text-white py-8" aria-label="Footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center space-x-4 mb-4">
+                <a href="https://x.com" target="_blank" class="social-link" aria-label="Follow us on X">
+                    <i class="fab fa-x-twitter w-6 h-6"></i>
+                </a>
+                <a href="https://facebook.com" target="_blank" class="social-link" aria-label="Follow us on Facebook">
+                    <i class="fab fa-facebook-f w-6 h-6"></i>
+                </a>
+            </div>
+            <p id="footer-year">© <span>2025</span> MLA Office. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

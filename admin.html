@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login - MLA Office</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
+        <div class="text-center mb-6">
+            <i class="fas fa-lock text-4xl text-blue-900 mb-2"></i>
+            <h2 class="text-2xl font-bold text-blue-900">Admin Login</h2>
+            <p class="text-sm text-gray-600">Enter your credentials to access the dashboard</p>
+        </div>
+        <form id="adminform" action="#" method="POST" class="space-y-4">
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-1" for="username">Username</label>
+                <input type="text" id="username" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-1" for="password">Password</label>
+                <input type="password" id="password" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+            </div>
+            <button type="submit" class="w-full bg-blue-800 text-white font-semibold py-2 rounded-md hover:bg-blue-700 transition flex items-center justify-center">
+                <i class="fas fa-sign-in-alt mr-2"></i>Login
+            </button>
+            <p id="login-msg" class="text-center text-red-500 mt-4 hidden">Invalid username or password.</p>
+        </form>
+    </div>
+
+    <!-- Firebase SDK Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

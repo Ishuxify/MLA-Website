@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Closed Grievances - MLA Office Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <style>
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+    <header class="bg-gradient-to-r from-blue-800 to-blue-600 text-white px-6 py-4 flex justify-between items-center shadow">
+        <h1 class="text-2xl font-bold">Closed Grievances</h1>
+        <nav>
+            <a href="dashboard.html" class="text-sm bg-white text-blue-900 px-4 py-2 rounded hover:bg-gray-200 transition flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+            </a>
+        </nav>
+    </header>
+
+    <main class="p-6 max-w-7xl mx-auto">
+        <section class="bg-white p-8 m-6 rounded-lg shadow-md text-center animate-fadeIn">
+            <h2 class="text-3xl font-bold text-blue-900">Resolved Grievances</h2>
+            <p class="text-gray-600 mt-2">These are grievances that have been marked as closed.</p>
+        </section>
+
+        <div class="bg-white p-6 rounded-lg shadow-md mb-8 animate-fadeIn">
+            <div class="mb-4">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Search by Name, Email, or Type..." 
+                    class="w-full sm:w-1/2 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-left bg-white border-collapse">
+                    <thead>
+                        <tr class="border-b bg-gray-100">
+                            <th class="py-3 px-4 text-gray-700 font-semibold">Name</th>
+                            <th class="py-3 px-4 text-gray-700 font-semibold">Email</th>
+                            <th class="py-3 px-4 text-gray-700 font-semibold">Type</th>
+                            <th class="py-3 px-4 text-gray-700 font-semibold">Status</th>
+                            <th class="py-3 px-4 text-gray-700 font-semibold">Date</th>
+                            <th class="py-3 px-4 text-gray-700 font-semibold">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="grievances-list" class="text-gray-700">
+                        <tr><td colspan="6" class="py-4 px-4 text-center text-gray-500">Loading closed grievances...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="no-grievances-message" class="hidden py-4 text-center text-gray-600">No closed grievances found.</div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 text-sm text-gray-500 bg-white shadow-inner">
+        © 2025 MLA Office | Admin Panel
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Firebase configuration
+            const firebaseConfig = {
+                apiKey: "AIzaSyCSPp-fJOX8U34dBRuwUzd3b7seJ2EUFe4",
+                authDomain: "mlawebsite.firebaseapp.com",
+                databaseURL: "https://mlawebsite-default-rtdb.europe-west1.firebasedatabase.app",
+                projectId: "mlawebsite",
+                storageBucket: "mlawebsite.firebasestorage.app",
+                messagingSenderId: "60241515297",
+                appId: "1:60241515297:web:9535ff79e1c6d2e62d6460"
+            };
+
+            // Initialize Firebase (only if not already initialized)
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+
+            const grievanceformDB = firebase.database().ref("grievanceform");
+            const grievanceListBody = document.getElementById("grievances-list");
+            const noGrievancesMessage = document.getElementById("no-grievances-message");
+            const searchInput = document.getElementById("search-input");
+
+            // Function to render grievances
+            function renderGrievances(grievances, searchQuery = "") {
+                grievanceListBody.innerHTML = "";
+                noGrievancesMessage.classList.add("hidden");
+                let grievancesFound = false;
+
+                // Filter grievances based on search query
+                const filteredGrievances = Object.entries(grievances || {}).filter(([_, grievance]) => {
+                    if (!searchQuery) return true; // Show all if no search query
+                    const query = searchQuery.toLowerCase();
+                    return (
+                        (grievance.name || "").toLowerCase().includes(query) ||
+                        (grievance.email || "").toLowerCase().includes(query) ||
+                        (grievance.type || "").toLowerCase().includes(query)
+                    );
+                }).reverse(); // Show newest first
+
+                if (filteredGrievances.length > 0) {
+                    filteredGrievances.forEach(([id, grievance]) => {
+                        grievancesFound = true;
+                        const date = grievance.timestamp ? new Date(grievance.timestamp).toLocaleDateString() : "N/A";
+                        const statusClass = 'bg-green-100 text-green-800';
+
+                        const row = `
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-3 px-4">${grievance.name || 'N/A'}</td>
+                                <td class="py-3 px-4">${grievance.email || 'N/A'}</td>
+                                <td class="py-3 px-4">${grievance.type || 'N/A'}</td>
+                                <td class="py-3 px-4">
+                                    <span class="px-2 py-1 rounded-full text-xs font-semibold ${statusClass}">
+                                        ${grievance.status ? grievance.status.charAt(0).toUpperCase() + grievance.status.slice(1) : 'N/A'}
+                                    </span>
+                                </td>
+                                <td class="py-3 px-4">${date}</td>
+                                <td class="py-3 px-4">
+                                    <a href="view-grievance.html?id=${id}" class="text-blue-700 hover:underline flex items-center">
+                                        <i class="fas fa-eye mr-2"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        `;
+                        grievanceListBody.innerHTML += row;
+                    });
+                }
+
+                if (!grievancesFound) {
+                    noGrievancesMessage.classList.remove("hidden");
+                    noGrievancesMessage.textContent = searchQuery ? "No grievances match your search." : "No closed grievances found.";
+                }
+            }
+
+            firebase.auth().onAuthStateChanged((user) => {
+                if (!user) {
+                    window.location.href = "admin.html";
+                    return;
+                }
+
+                // Fetch closed grievances
+                grievanceformDB.orderByChild("status").equalTo("closed").on("value", (snapshot) => {
+                    const closedGrievances = snapshot.val();
+                    renderGrievances(closedGrievances, searchInput.value);
+                }, (error) => {
+                    console.error("Error fetching closed grievances:", error);
+                    grievanceListBody.innerHTML = '<tr><td colspan="6" class="py-4 px-4 text-center text-red-500">Error loading grievances.</td></tr>';
+                    noGrievancesMessage.classList.add("hidden");
+                });
+
+                // Search input handler
+                searchInput.addEventListener("input", () => {
+                    grievanceformDB.orderByChild("status").equalTo("closed").once("value").then((snapshot) => {
+                        renderGrievances(snapshot.val(), searchInput.value);
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

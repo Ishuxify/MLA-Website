@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Statistics - MLA Office</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js" type="module"></script>
+    <script src="script.js" type="module" defer></script>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans">
+    <header class="bg-blue-900 text-white px-6 py-4 flex justify-between items-center shadow">
+        <h1 class="text-2xl font-bold">MLA Admin Panel</h1>
+        <button onclick="logout()" class="text-sm bg-white text-blue-900 px-4 py-2 rounded hover:bg-gray-200 transition flex items-center">
+            <i class="fas fa-sign-out-alt mr-2"></i> Logout
+        </button>
+    </header>
+    <main class="p-6 max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-blue-900 mb-6">Statistics</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="card bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold text-blue-800 mb-2">Total Grievances</h3>
+                <p id="total-grievances" class="text-2xl text-gray-600">0</p>
+            </div>
+            <div class="card bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold text-blue-800 mb-2">Pending Grievances</h3>
+                <p id="pending-grievances" class="text-2xl text-gray-600">0</p>
+            </div>
+            <div class="card bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold text-blue-800 mb-2">Total Appointments</h3>
+                <p id="total-appointments" class="text-2xl text-gray-600">0</p>
+            </div>
+            <div class="card bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold text-blue-800 mb-2">Pending Appointments</h3>
+                <p id="pending-appointments" class="text-2xl text-gray-600">0</p>
+            </div>
+        </div>
+    </main>
+    <footer class="text-center py-4 text-sm text-gray-500">
+        © 2025 MLA Office | Admin Panel
+    </footer>
+</body>
+</html>
